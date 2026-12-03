@@ -10,7 +10,7 @@ jobs:
       COVERAGE: true
       TZ: /usr/share/zoneinfo/America/New_York
     docker:
-      - image: cimg/ruby:3.3.5-browsers
+      - image: cimg/ruby:3.3.14-browsers
         environment:
           PGHOST: 127.0.0.1
           PGUSER: fcrepo
