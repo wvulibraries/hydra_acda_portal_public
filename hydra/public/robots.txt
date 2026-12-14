@@ -1,15 +1,17 @@
 # See http://www.robotstxt.org/robotstxt.html for documentation on how to use the robots.txt file
-#
-# To ban all spiders from the entire site uncomment the next two lines:
-# User-agent: *
-# Disallow: /
 
 User-agent: Bingbot
 Disallow: /
 
+User-agent: SemrushBot
+Disallow: /
+
 User-agent: *
-Disallow: /catalog_export.csv
-Disallow: /?f%5B
-Disallow: /?range%5B
+Disallow: /catalog/facet/
+Disallow: /catalog_export
+Disallow: /*f%5B
+Disallow: /*f[
+Disallow: /*range%5B
+Disallow: /*range[
 Disallow: /bookmarks/
 Allow: /catalog/
