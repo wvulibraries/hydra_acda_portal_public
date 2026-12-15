@@ -31,7 +31,7 @@ services:
     command: bash -c "bundle install; sh ./scripts/startup.sh"
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     depends_on:
       db:
         condition: service_healthy
@@ -62,26 +62,25 @@ services:
   memcached:
     image: memcached:1.6.22-alpine
     container_name: memcached
-    command: ["memcached", "-m", "64"]
+    command: ["memcached", "-m", "512"]
     restart: unless-stopped
     ports:
-      - "11211"
+      - "127.0.0.1:11211:11211"
     networks:
       - hydra
-
 
   fcrepo:
     image: fcrepo/fcrepo:7-tomcat10
     container_name: fcrepo
-    command: bash -c "/usr/local/tomcat/bin/catalina.sh run"  
+    command: bash -c "/usr/local/tomcat/bin/catalina.sh run"
     restart: unless-stopped
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     env_file:
-      - './env/env.fedora' 
+      - './env/env.fedora'
     volumes:
-      - ./data/logs/fcrepo:/usr/local/tomcat/log   
-      - ./data/fcrepo:/usr/local/tomcat/fcrepo-home  
+      - ./data/logs/fcrepo:/usr/local/tomcat/log
+      - ./data/fcrepo:/usr/local/tomcat/fcrepo-home
     logging:
       options:
         max-size: 50m
@@ -94,7 +93,7 @@ services:
       db:
         condition: service_healthy
     networks:
-      - hydra       
+      - hydra
 
   solr:
     container_name: solr
@@ -103,7 +102,7 @@ services:
     env_file:
       - './env/env.solr'
     ports:
-      - "8983:8983"
+      - "127.0.0.1:8983:8983"
     user: root # run as root to change the permissions of the solr folder
     # Change permissions of the solr folder, create a default core and start solr as solr user
     command: bash -c "sh /scripts/startup.sh hydra_prod"
@@ -125,7 +124,7 @@ services:
     container_name: db
     image: postgres:16-alpine
     ports:
-      - "5432"
+      - "127.0.0.1:5432:5432"
     env_file:
       - './env/env.db'
     volumes:
